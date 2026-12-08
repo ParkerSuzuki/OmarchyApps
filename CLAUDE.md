@@ -30,7 +30,6 @@ The full Omarchy base package list lives at `~/.local/share/omarchy/install/omar
 - **Official Arch repo**: add to `PACMAN_PKGS` array
 - **AUR or omarchy custom repo**: add to `YAY_PKGS` array
 - **npm globals**: add to `NPM_GLOBALS` array (installed after mise activates node)
-- **pipx**: add to `PIPX_PKGS` array
 
 Before adding a package, check if it's already in Omarchy base:
 ```bash
@@ -41,12 +40,10 @@ grep <package-name> ~/.local/share/omarchy/install/omarchy-base.packages
 
 | Package | Source |
 |---------|--------|
-| `anki`, `calibre`, `gpodder`, `intellij-idea-community-edition`, `python-*` | Arch `extra` repo |
+| `anki`, `calibre`, `qutebrowser`, `python-*` | Arch `extra` repo |
 | `teams-for-linux` | AUR (built via yay) |
-| `visual-studio-code-bin` | Omarchy custom repo (available via yay) |
 | Node.js | mise (`~/.config/mise/config.toml`) |
 | `@angular/cli`, `typescript` | npm global |
-| `spotdl` | pipx |
 
 ## Manual steps after running
 

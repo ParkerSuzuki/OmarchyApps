@@ -19,8 +19,6 @@ log "Installing packages from official repos..."
 PACMAN_PKGS=(
   anki
   calibre
-  gpodder
-  intellij-idea-community-edition
   python-dotenv
   python-mutagen
   python-pip
@@ -49,7 +47,6 @@ log "Installing AUR/omarchy packages..."
 
 YAY_PKGS=(
   teams-for-linux
-  visual-studio-code-bin
 )
 
 MISSING_YAY=()
@@ -70,20 +67,8 @@ fi
 # Mise: Node.js
 # ---------------------------------------------------------------------------
 log "Configuring mise (Node.js)..."
-
-MISE_CONFIG="$HOME/.config/mise/config.toml"
-mkdir -p "$(dirname "$MISE_CONFIG")"
-
-if ! grep -q 'node' "$MISE_CONFIG" 2>/dev/null; then
-  cat >> "$MISE_CONFIG" <<'EOF'
-[tools]
-node = "26.2.0"
-EOF
-fi
-
-# Make sure mise installs the configured tools
-mise install 2>/dev/null || true
-ok "mise node configured (26.2.0)"
+mise use -g node@24
+ok "mise node configured (24)"
 
 # ---------------------------------------------------------------------------
 # npm global packages
@@ -100,23 +85,6 @@ for pkg in "${NPM_GLOBALS[@]}"; do
     ok "$pkg already installed globally"
   else
     npm install -g "$pkg"
-  fi
-done
-
-# ---------------------------------------------------------------------------
-# pipx packages
-# ---------------------------------------------------------------------------
-log "Installing pipx packages..."
-
-PIPX_PKGS=(
-  spotdl
-)
-
-for pkg in "${PIPX_PKGS[@]}"; do
-  if pipx list | grep -q "package $pkg"; then
-    ok "$pkg already installed via pipx"
-  else
-    pipx install "$pkg"
   fi
 done
 
